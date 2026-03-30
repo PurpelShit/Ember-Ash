@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember & Ash | Fired by passion. Steeped in tradition.</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- GSAP / Lenis / ScrollTrigger (from CDNs) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+    
+    <!-- Main JS -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <nav id="nav" class="nav">
+        <div class="container nav__container">
+            <div class="nav__logo">
+                <a href="#">Ember & Ash</a>
+                <span class="nav__logo-label">specialty coffee</span>
+            </div>
+            <ul class="nav__links">
+                <li><a href="#about" class="nav__link">About</a></li>
+                <li><a href="#menu" class="nav__link">Menu</a></li>
+                <li><a href="#order" class="nav__link">Order Online</a></li>
+                <li><a href="#locations" class="nav__link">Locations</a></li>
+            </ul>
+            <div class="nav__right">
+                <a href="tel:+18003699999" class="nav__phone">+ 1 800 369 9999</a>
+                <div class="nav__icons">
+                    <svg class="icon icon-user" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <div class="nav__cart">
+                        <svg class="icon icon-cart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <span class="nav__cart-badge">0</span>
+                    </div>
+                </div>
+            </div>
+            <button class="nav__hamburger" aria-label="Open menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="nav-overlay" id="nav-overlay">
+        <button class="nav-overlay__close" aria-label="Close menu">&times;</button>
+        <ul class="nav-overlay__links">
+            <li><a href="#about" class="nav-overlay__link">About</a></li>
+            <li><a href="#menu" class="nav-overlay__link">Menu</a></li>
+            <li><a href="#locations" class="nav-overlay__link">Locations</a></li>
+            <li><a href="#order" class="nav-overlay__btn">Order Online</a></li>
+        </ul>
+    </div>
+
+    <!-- MOBILE ORDER BAR -->
+    <div id="mobile-order-bar" class="mobile-order-bar">
+        <button class="mobile-order-bar__text" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">☕ Order Now — Skip the Queue</button>
+        <button class="mobile-order-bar__close" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="hero-section">
+        <div class="hero__bg-image"></div>
+        <div class="hero__overlay"></div>
+        <div class="container hero__container">
+            <div class="hero__content">
+                <span class="hero__label">specialty coffee</span>
+                <h1 class="hero__title">
+                    <span class="hero__title-line">Charged with Energy.</span>
+                    <span class="hero__title-line">Inspired by Ember & Ash.</span>
+                </h1>
+                <p class="hero__desc">Visit Ember & Ash — where coffee is elevated through the art of slow roasting, rare single origins, and a craft perfected over decades.</p>
+                <a href="#order" class="hero__cta">Order Now</a>
+            </div>
+            <div class="hero__image-wrapper">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700" alt="Specialty Coffee" class="hero__cup-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5 SOCIAL PROOF COUNTER BAR -->
+    <section class="social-proof">
+        <div class="container social-proof__container">
+            <div class="social-proof__item">
+                <div class="social-proof__number" data-target="8400">0</div>
+                <div class="social-proof__label">Happy Customers</div>
+            </div>
+            <div class="social-proof__item">
+                <div class="social-proof__number" data-target="4.8">0.0</div>
+                <div class="social-proof__label">Average Rating</div>
+            </div>
+            <div class="social-proof__item">
+                <div class="social-proof__number" data-target="3">0</div>
+                <div class="social-proof__label">City Locations</div>
+            </div>
+            <div class="social-proof__item">
+                <div class="social-proof__number" data-target="12">0</div>
+                <div class="social-proof__label">Origins Sourced</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. WHY CHOOSE US -->
+    <section id="why-choose-us" class="why-section">
+        <div class="container why__container">
+            <div class="why__item">
+                <div class="why__header">
+                    <svg class="why__icon" viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="1.8">
+                        <path d="M20 28 C12 28 6 23 6 17 C6 11 12 6 20 6 C28 6 34 11 34 17 C34 23 28 28 20 28Z"/>
+                        <path d="M14 6 C14 2 18 2 18 6" stroke-linecap="round"/>
+                        <path d="M22 4 C22 1 26 1 26 5" stroke-linecap="round"/>
+                        <path d="M10 32 Q20 36 30 32" stroke-linecap="round"/>
+                    </svg>
+                    <h3 class="why__title">Signature Roast Recipe</h3>
+                </div>
+                <p class="why__desc">Every barista at Ember & Ash follows a proprietary roast profile developed over years — giving you a cup that is consistently extraordinary.</p>
+            </div>
+            <div class="why__item">
+                <div class="why__header">
+                    <svg class="why__icon" viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="1.8">
+                        <circle cx="20" cy="14" r="8"/>
+                        <path d="M8 34 C8 26 12 22 20 22 C28 22 32 26 32 34"/>
+                        <path d="M16 14 C16 10 24 10 24 14" stroke-linecap="round"/>
+                    </svg>
+                    <h3 class="why__title">Trusted Suppliers</h3>
+                </div>
+                <p class="why__desc">We source exclusively from certified farms with 10+ years of relationship. Every bean is traceable to the farm it came from.</p>
+            </div>
+            <div class="why__item">
+                <div class="why__header">
+                    <svg class="why__icon" viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="1.8">
+                        <path d="M20 34 L6 20 C3 17 3 12 6 9 C9 6 14 6 17 9 L20 12 L23 9 C26 6 31 6 34 9 C37 12 37 17 34 20 Z"/>
+                    </svg>
+                    <h3 class="why__title">Ararat Support Fund</h3>
+                </div>
+                <p class="why__desc">Every 15th of the month, Ember & Ash donates 30% of revenue to local community programs and independent farmer cooperatives.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ABOUT US -->
+    <section id="about" class="about-section">
+        <div class="container about__container">
+            <div class="about__content">
+                <span class="about__label">About Us</span>
+                <h2 class="about__title">Ember & Ash — A Premium Coffee Network.</h2>
+                <h3 class="about__mission-title">
+                    Our Mission
+                    <svg class="about__mission-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2C8.5,2 5.5,4.5 5.5,8c0,4 6.5,13.5 6.5,13.5S18.5,12 18.5,8c0-3.5-3-6-6.5-6zm0,8.5c-1.4,0-2.5-1.1-2.5-2.5s1.1-2.5 2.5-2.5 2.5,1.1 2.5,2.5-1.1,2.5-2.5,2.5z"/>
+                    </svg>
+                </h3>
+                <p class="about__text">To build a coffee network that is always beside you on your journey. Our goal — to share coffee culture with everyone who seeks it. Every sip of Ember & Ash fills you with the energy to reach new heights.</p>
+                <hr class="about__rule">
+                <p class="about__text">Each cup is crafted to elevate your day — sourced from the world's finest estates, roasted in small batches, and served with genuine care.</p>
+            </div>
+            <div class="about__image-column">
+                <div class="about__image-wrapper">
+                    <svg class="about__watermark" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12C4,14.65 5.29,17.03 7.3,18.47L18.47,7.3C17.03,5.29 14.65,4 12,4M16.7,5.53L5.53,16.7C6.97,18.71 9.35,20 12,20A8,8 0 0,0 20,12C20,9.35 18.71,6.97 16.7,5.53Z" />
+                    </svg>
+                    <img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=600" alt="Latte Art" class="about__img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MENU SECTION -->
+    <section id="menu" class="menu-section">
+        <div class="container menu__container">
+            <div class="menu__header-row">
+                <h2 class="menu__heading">Our Menu</h2>
+                <div class="menu__header-right">
+                    <div class="menu__tabs">
+                        <button class="menu__tab active" data-tab="classic">Classic</button>
+                        <button class="menu__tab" data-tab="signature">Signature</button>
+                        <button class="menu__tab" data-tab="bakery">Bakery</button>
+                    </div>
+                    <div class="menu__cart">
+                        <svg class="icon icon-cart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <span class="menu__cart-badge">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu__carousel-container">
+                <button class="menu__arrow menu__arrow--prev" aria-label="Previous">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <div class="menu__carousel">
+                    <div class="menu__track" id="menu-track">
+                        <!-- Cards injected by JS -->
+                    </div>
+                </div>
+                <button class="menu__arrow menu__arrow--next" aria-label="Next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+            <div class="menu__swipe-hint">← swipe to explore →</div>
+        </div>
+    </section>
+
+    <!-- 6. COFFEE ORIGINS -->
+    <section id="origins" class="origins-section">
+        <div class="origins__overlay"></div>
+        <div class="container origins__container">
+            <div class="origins__header">
+                <h2 class="origins__heading">Our Coffee Varieties</h2>
+                <div class="origins__underline"></div>
+            </div>
+            <div class="origins__grid">
+                <div class="origin-card">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400" alt="Arabica 100% Guatemala" class="origin-card__img" loading="lazy">
+                    <div class="origin-card__body">
+                        <h3 class="origin-card__title">Arabica 100% Guatemala</h3>
+                        <span class="origin-card__sub-label">Guatemala</span>
+                        <p class="origin-card__desc">Rich, aromatic profile with deep chocolate base and lingering sweetness.</p>
+                    </div>
+                </div>
+                <div class="origin-card">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400" alt="Arabica 70% Robusta 30% — Brazil &amp; India" class="origin-card__img" loading="lazy">
+                    <div class="origin-card__body">
+                        <h3 class="origin-card__title">Arabica 70% / Robusta 30%</h3>
+                        <span class="origin-card__sub-label">Brazil & India</span>
+                        <p class="origin-card__desc">Perfect balance of arabica sweetness and robusta body — bold and smooth.</p>
+                    </div>
+                </div>
+                <div class="origin-card">
+                    <img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=400" alt="Arabica 100% Ethiopia" class="origin-card__img" loading="lazy">
+                    <div class="origin-card__body">
+                        <h3 class="origin-card__title">Arabica 100% Ethiopia</h3>
+                        <span class="origin-card__sub-label">Ethiopia</span>
+                        <p class="origin-card__desc">Distinctive floral aroma with wine-like acidity and blueberry finish.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ONLINE ORDER CTA -->
+    <section id="order" class="order-section">
+        <div class="container order__container">
+            <div class="order__content">
+                <span class="order__label">Order Online</span>
+                <p class="order__text">You can now order your favorite drink online — skip the queue, pick your coffee, and collect it at your nearest Ember & Ash location.</p>
+                <p class="order__text order__text--margin">Our loyalty system rewards every order. No registration required — just your phone number. Earn points redeemable for free drinks and exclusive menu items.</p>
+                <p class="order__closing">Always hot. Always fresh. Always Ember & Ash.</p>
+                <button class="hero__cta order__cta">Order Now</button>
+            </div>
+            <div class="order__image-column">
+                <div class="order__image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700" alt="Order online" class="order__img" loading="lazy">
+                    <svg class="order__heart-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. OUR LOCATIONS + CONTACT FORM -->
+    <section id="contact" class="contact-section">
+        <div class="container contact__container">
+            <div class="contact__locations">
+                <h2 class="contact__heading">Our Locations</h2>
+                <div class="contact__underline"></div>
+                <div class="contact__info-list">
+                    <div class="contact__info-item">
+                        <svg class="contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <span>+1 800 369 9999</span>
+                    </div>
+                    <div class="contact__info-item">
+                        <svg class="contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <span>hello@emberandash.com</span>
+                    </div>
+                    <div class="contact__info-item">
+                        <svg class="contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>142 Roast Ave, Brooklyn, NY 11201</span>
+                    </div>
+                    <div class="contact__info-item">
+                        <svg class="contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>87 Grind Street, Manhattan, NY 10013</span>
+                    </div>
+                </div>
+                <p class="contact__closing">We look forward to seeing you.</p>
+            </div>
+            <div class="contact__form-col">
+                <h2 class="contact__heading">Questions?</h2>
+                <div class="contact__underline"></div>
+                <p class="contact__subtext">We will contact you to clarify your order and answer any questions.</p>
+                <div id="form-message" class="contact__message-success" style="display: none;">
+                    ✅ Message received. We'll be in touch within 24 hours.
+                </div>
+                <form id="contact-form" class="contact-form" autocomplete="off">
+                    <div class="contact-form__group">
+                        <input type="text" id="contact-name" name="name" class="contact-form__input" placeholder=" " required>
+                        <label for="contact-name" class="contact-form__floating-label">Name</label>
+                    </div>
+                    <div class="contact-form__group">
+                        <input type="tel" id="contact-phone" name="phone" class="contact-form__input" placeholder=" " required>
+                        <label for="contact-phone" class="contact-form__floating-label">Phone number</label>
+                    </div>
+                    <label class="contact-form__checkbox-label">
+                        <input type="checkbox" name="agree" class="contact-form__checkbox" required>
+                        <span class="contact-form__checkmark"></span>
+                        <span class="contact-form__checkbox-text">I agree to the processing of my personal data. <a href="#" class="contact-form__link">Privacy Policy</a></span>
+                    </label>
+                    <button type="submit" class="contact-form__submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8.5 TRUST SIGNALS ROW -->
+    <section class="trust-signals">
+        <div class="container trust-signals__container">
+            <div class="trust-signals__item">
+                <svg class="trust-signals__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <div class="trust-signals__label">Secure Ordering</div>
+            </div>
+            <div class="trust-signals__item">
+                <svg class="trust-signals__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                <div class="trust-signals__label">Ethically Sourced</div>
+            </div>
+            <div class="trust-signals__item">
+                <svg class="trust-signals__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <div class="trust-signals__label">Ready in 10 min</div>
+            </div>
+            <div class="trust-signals__item">
+                <svg class="trust-signals__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <div class="trust-signals__label">Satisfaction Guaranteed</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="footer__col footer__col--brand">
+                    <a href="#" class="footer__logo">Ember & Ash</a>
+                    <p class="footer__tagline">Fired by passion. Steeped in tradition.</p>
+                    <div class="footer__socials">
+                        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__heading">Menu</h4>
+                    <ul class="footer__links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#order">Order Online</a></li>
+                        <li><a href="#contact">Locations</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__heading">Privacy</h4>
+                    <ul class="footer__links">
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">Data Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__heading">Services</h4>
+                    <ul class="footer__links">
+                        <li><a href="#">Shop Beans</a></li>
+                        <li><a href="#">Order Ahead</a></li>
+                        <li><a href="#">Catering</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                        <li><a href="#">Wholesale</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__heading">Contact</h4>
+                    <ul class="footer__links footer__links--text">
+                        <li><span>+1 800 369 9999</span></li>
+                        <li><span>hello@emberandash.com</span></li>
+                        <li><span>142 Roast Ave, Brooklyn NY</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <div class="footer__copy">© 2025 Ember & Ash. All rights reserved.</div>
+                <div class="footer__credit">Made with ☕ in New York</div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
