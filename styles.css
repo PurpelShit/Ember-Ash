@@ -550,30 +550,7 @@ ul {
   transform: scale(1.04);
 }
 
-.hero__image-wrapper {
-  display: none;
-}
 
-@media (min-width: 1024px) {
-  .hero__image-wrapper {
-    display: block;
-    position: absolute;
-    right: var(--space-20);
-    top: 50%;
-    transform: translateY(-50%);
-    width: var(--hero-cup-size, 480px);
-    height: var(--hero-cup-size, 480px);
-    border-radius: var(--radius-circle);
-    box-shadow: var(--shadow-glow);
-  }
-
-  .hero__cup-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: var(--radius-circle);
-  }
-}
 
 /* ── WHY CHOOSE US ── */
 .why-section {
