@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ember & Ash | Fired by passion. Steeped in tradition.</title>
+    <meta name="description" content="Ember &amp; Ash — Premium specialty coffee and artisan bakery. Order online, skip the queue. Ethically sourced beans, handcrafted drinks.">
+    <meta name="theme-color" content="#0f0b07">
+    <meta property="og:title" content="Ember &amp; Ash — Specialty Coffee">
+    <meta property="og:description" content="Fired by passion. Steeped in tradition.">
+    <meta property="og:type" content="website">
+    <title>Ember &amp; Ash | Fired by passion. Steeped in tradition.</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,15 +43,17 @@
             <div class="nav__right">
                 <a href="tel:+18003699999" class="nav__phone">+ 1 800 369 9999</a>
                 <div class="nav__icons">
-                    <svg class="icon icon-user" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    <div class="nav__cart">
+                    <button class="nav__icon-btn" aria-label="Account">
+                      <svg class="icon icon-user" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </button>
+                    <button class="nav__icon-btn nav__cart" aria-label="View cart">
                         <svg class="icon icon-cart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                        <span class="nav__cart-badge">0</span>
-                    </div>
+                        <span class="nav__cart-badge" aria-live="polite" aria-label="Cart items">0</span>
+                    </button>
                 </div>
             </div>
-            <button class="nav__hamburger" aria-label="Open menu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <button class="nav__hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-overlay">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
         </div>
     </nav>
@@ -63,11 +70,12 @@
     </div>
 
     <!-- MOBILE ORDER BAR -->
-    <div id="mobile-order-bar" class="mobile-order-bar">
-        <button class="mobile-order-bar__text" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">☕ Order Now — Skip the Queue</button>
-        <button class="mobile-order-bar__close" aria-label="Dismiss">&times;</button>
+    <div id="mobile-order-bar" class="mobile-order-bar" role="banner" aria-label="Mobile order prompt">
+        <button class="mobile-order-bar__text" id="mobile-order-btn">☕ Order Now — Skip the Queue</button>
+        <button class="mobile-order-bar__close" aria-label="Dismiss order bar">&times;</button>
     </div>
 
+    <main>
     <!-- 2. HERO SECTION -->
     <section id="hero" class="hero-section">
         <div class="hero__bg-image"></div>
@@ -83,7 +91,7 @@
                 <a href="#order" class="hero__cta">Order Now</a>
             </div>
             <div class="hero__image-wrapper">
-                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700" alt="Specialty Coffee" class="hero__cup-img">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700" alt="Barista-crafted specialty coffee cup" class="hero__cup-img" width="700" height="700" loading="eager" fetchpriority="high">
             </div>
         </div>
     </section>
@@ -219,7 +227,7 @@
             </div>
             <div class="origins__grid">
                 <div class="origin-card">
-                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400" alt="Arabica 100% Guatemala" class="origin-card__img" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400" alt="Arabica 100% Guatemala coffee beans harvested in highland farms" class="origin-card__img" width="400" height="200" loading="lazy">
                     <div class="origin-card__body">
                         <h3 class="origin-card__title">Arabica 100% Guatemala</h3>
                         <span class="origin-card__sub-label">Guatemala</span>
@@ -227,15 +235,15 @@
                     </div>
                 </div>
                 <div class="origin-card">
-                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400" alt="Arabica 70% Robusta 30% — Brazil &amp; India" class="origin-card__img" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400" alt="Blended Arabica and Robusta coffee from Brazil and India" class="origin-card__img" width="400" height="200" loading="lazy">
                     <div class="origin-card__body">
                         <h3 class="origin-card__title">Arabica 70% / Robusta 30%</h3>
-                        <span class="origin-card__sub-label">Brazil & India</span>
+                        <span class="origin-card__sub-label">Brazil &amp; India</span>
                         <p class="origin-card__desc">Perfect balance of arabica sweetness and robusta body — bold and smooth.</p>
                     </div>
                 </div>
                 <div class="origin-card">
-                    <img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=400" alt="Arabica 100% Ethiopia" class="origin-card__img" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=400" alt="Ethiopian single-origin Arabica coffee with floral aroma" class="origin-card__img" width="400" height="200" loading="lazy">
                     <div class="origin-card__body">
                         <h3 class="origin-card__title">Arabica 100% Ethiopia</h3>
                         <span class="origin-card__sub-label">Ethiopia</span>
@@ -395,10 +403,11 @@
                 </div>
             </div>
             <div class="footer__bottom">
-                <div class="footer__copy">© 2025 Ember & Ash. All rights reserved.</div>
+                <div class="footer__copy">© 2025 Ember &amp; Ash. All rights reserved.</div>
                 <div class="footer__credit">Made with ☕ in New York</div>
             </div>
         </div>
     </footer>
+    </main>
 </body>
 </html>
