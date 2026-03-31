@@ -391,6 +391,37 @@ function initAnimations() {
 }
 
 /* ════════════════════════════
+   INIT: COOKIE CONSENT
+════════════════════════════ */
+function initCookieConsent() {
+  const consentPopup = document.getElementById('cookie-consent');
+  const acceptBtn = document.getElementById('cookie-accept');
+  const declineBtn = document.getElementById('cookie-decline');
+
+  if (!consentPopup || !acceptBtn || !declineBtn) return;
+
+  const cookieChoice = localStorage.getItem('emberAndAshCookieConsent');
+
+  if (!cookieChoice) {
+    consentPopup.style.display = 'block';
+    setTimeout(() => {
+      consentPopup.classList.add('is-visible');
+    }, 100);
+  }
+
+  const hidePopup = (choice) => {
+    localStorage.setItem('emberAndAshCookieConsent', choice);
+    consentPopup.classList.remove('is-visible');
+    setTimeout(() => {
+      consentPopup.style.display = 'none';
+    }, 400);
+  };
+
+  acceptBtn.addEventListener('click', () => hidePopup('accepted'));
+  declineBtn.addEventListener('click', () => hidePopup('declined'));
+}
+
+/* ════════════════════════════
    BOOT
 ════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
@@ -401,5 +432,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initForms();
   initCart();
   initMobileBar();
+  initCookieConsent();
   initAnimations(); // always last
 });
